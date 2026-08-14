@@ -1,0 +1,10 @@
+/* App-level layout — intentionally minimal */
+.portfolio-app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.portfolio-app main {
+  flex: 1;
+}

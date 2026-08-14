@@ -1,0 +1,589 @@
+@import url('https://fonts.googleapis.com/css2?family=Chivo+Mono:ital,wght@0,300;0,400;0,700;1,300&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+
+/* ============================================================
+   DESIGN TOKENS — DEEP TROPICS AT NIGHT
+   Dark mode (default). Light mode via [data-theme="light"].
+   ============================================================ */
+:root {
+  /* Canvas */
+  --bg-0:          #0b0e18;
+  --bg-1:          #111626;
+  --bg-2:          #1a2035;
+  --bg-hover:      #1f2540;
+
+  /* Borders */
+  --border:        rgba(240, 236, 227, 0.08);
+  --border-hover:  rgba(232, 160, 69, 0.35);
+
+  /* Text */
+  --text-0:        #f0ece3;
+  --text-1:        #8a8fa8;
+  --text-2:        #484d66;
+
+  /* Accent — amber city glow */
+  --amber:         #e8a045;
+  --amber-glow:    rgba(232, 160, 69, 0.18);
+  --amber-dim:     rgba(232, 160, 69, 0.08);
+
+  /* Accent — tropical jade */
+  --jade:          #3ec98e;
+  --jade-dim:      rgba(62, 201, 142, 0.1);
+
+  /* Grain texture opacity */
+  --grain-opacity: 0.045;
+
+  /* Shadows */
+  --shadow-sm:     0 2px 8px rgba(0, 0, 0, 0.45);
+  --shadow-md:     0 8px 24px rgba(0, 0, 0, 0.55);
+  --shadow-lg:     0 20px 48px rgba(0, 0, 0, 0.65);
+  --shadow-amber:  0 0 32px rgba(232, 160, 69, 0.12);
+
+  /* Radius */
+  --r-sm:   6px;
+  --r-md:   10px;
+  --r-lg:   16px;
+  --r-full: 9999px;
+
+  /* Transitions */
+  --t-fast:   0.18s cubic-bezier(0.4, 0, 0.2, 1);
+  --t-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --t-spring: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+[data-theme="light"] {
+  --bg-0:          #f2f0eb;
+  --bg-1:          #e8e4db;
+  --bg-2:          #ddd8cc;
+  --bg-hover:      #d6d0c4;
+
+  --border:        rgba(26, 22, 18, 0.1);
+  --border-hover:  rgba(196, 125, 26, 0.4);
+
+  --text-0:        #1a1612;
+  --text-1:        #5a5852;
+  --text-2:        #9a9590;
+
+  --amber:         #c47d1a;
+  --amber-glow:    rgba(196, 125, 26, 0.14);
+  --amber-dim:     rgba(196, 125, 26, 0.06);
+
+  --jade:          #1f8a5f;
+  --jade-dim:      rgba(31, 138, 95, 0.08);
+
+  --grain-opacity: 0.06;
+
+  --shadow-sm:     0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-md:     0 8px 24px rgba(0, 0, 0, 0.1);
+  --shadow-lg:     0 20px 48px rgba(0, 0, 0, 0.12);
+  --shadow-amber:  0 0 32px rgba(196, 125, 26, 0.1);
+}
+
+/* ============================================================
+   GLOBAL RESET
+   ============================================================ */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-0);
+  color: var(--text-0);
+  min-height: 100vh;
+  line-height: 1.7;
+  overflow-x: hidden;
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease;
+  /* Grain texture overlay */
+  position: relative;
+}
+
+/* SVG grain as pseudo-element on body */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+  transition: opacity 0.4s ease;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+/* ============================================================
+   TYPOGRAPHY
+   ============================================================ */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Chivo Mono', 'Courier New', monospace;
+  color: var(--text-0);
+  line-height: 1.15;
+}
+
+/* Display — hero / section numbers */
+.type-display {
+  font-family: 'Chivo Mono', monospace;
+  font-weight: 700;
+  font-size: clamp(3.5rem, 8vw, 6.5rem);
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+/* Section headings */
+.type-h2 {
+  font-family: 'Chivo Mono', monospace;
+  font-weight: 700;
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  letter-spacing: -0.03em;
+}
+
+/* Body text */
+.type-body {
+  font-family: 'Instrument Sans', sans-serif;
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+/* Mono utility — tags, dates, captions */
+.type-mono {
+  font-family: 'Chivo Mono', monospace;
+  font-weight: 400;
+  font-size: 0.78rem;
+  letter-spacing: 0.03em;
+}
+
+/* Amber accent text */
+.text-amber { color: var(--amber); }
+.text-jade  { color: var(--jade); }
+.text-muted { color: var(--text-1); }
+.text-dim   { color: var(--text-2); }
+
+/* ============================================================
+   LAYOUT
+   ============================================================ */
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+@media (max-width: 640px) {
+  .container { padding: 0 1.25rem; }
+}
+
+.section-padding {
+  padding: 7rem 0;
+}
+
+@media (max-width: 768px) {
+  .section-padding { padding: 4.5rem 0; }
+}
+
+/* ============================================================
+   SECTION LABEL — replaces pill badge
+   Left-aligned, mono eyebrow above heading
+   ============================================================ */
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  color: var(--amber);
+  font-family: 'Chivo Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.section-label::before {
+  content: '';
+  display: block;
+  width: 28px;
+  height: 1px;
+  background: var(--amber);
+  opacity: 0.7;
+}
+
+/* ============================================================
+   CARDS
+   ============================================================ */
+.card {
+  background: var(--bg-1);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  transition: border-color var(--t-normal), background var(--t-normal), box-shadow var(--t-normal);
+}
+
+.card:hover {
+  border-color: var(--border-hover);
+  background: var(--bg-2);
+  box-shadow: var(--shadow-md);
+}
+
+/* Amber left-border card variant */
+.card-ruled {
+  background: var(--bg-1);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  transition: border-color var(--t-normal), box-shadow var(--t-normal), background var(--t-normal);
+}
+
+.card-ruled:hover {
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow-amber);
+  background: var(--bg-2);
+}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'Instrument Sans', sans-serif;
+  font-weight: 600;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: all var(--t-fast);
+  text-decoration: none;
+  border: none;
+  background: none;
+}
+
+/* Text link style with animated arrow */
+.btn-link {
+  color: var(--text-0);
+  padding: 0;
+  position: relative;
+}
+
+.btn-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--amber);
+  transition: width var(--t-normal);
+}
+
+.btn-link:hover {
+  color: var(--amber);
+}
+
+.btn-link:hover::after {
+  width: 100%;
+}
+
+/* Solid amber button */
+.btn-amber {
+  padding: 0.7rem 1.5rem;
+  background: var(--amber);
+  color: var(--bg-0);
+  border-radius: var(--r-sm);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  box-shadow: 0 4px 14px var(--amber-glow);
+}
+
+.btn-amber:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px var(--amber-glow);
+  filter: brightness(1.08);
+}
+
+/* Ghost button */
+.btn-ghost {
+  padding: 0.65rem 1.35rem;
+  background: transparent;
+  color: var(--text-0);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+}
+
+.btn-ghost:hover {
+  border-color: var(--border-hover);
+  color: var(--amber);
+  background: var(--amber-dim);
+}
+
+/* Icon button */
+.btn-icon {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-1);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  color: var(--text-1);
+  cursor: pointer;
+  transition: all var(--t-fast);
+  font-size: 0;
+}
+
+.btn-icon:hover {
+  border-color: var(--border-hover);
+  color: var(--amber);
+  background: var(--bg-2);
+}
+
+/* ============================================================
+   FOCUS STATES — accessible keyboard navigation
+   ============================================================ */
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+/* ============================================================
+   TECH TAGS
+   ============================================================ */
+.tech-tag {
+  display: inline-block;
+  font-family: 'Chivo Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--r-sm);
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  color: var(--text-1);
+  transition: color var(--t-fast), border-color var(--t-fast);
+}
+
+.tech-tag:hover {
+  color: var(--amber);
+  border-color: var(--border-hover);
+}
+
+/* ============================================================
+   SCROLL REVEAL — animation classes applied by IntersectionObserver
+   ============================================================ */
+.reveal {
+  opacity: 0;
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.reveal.from-bottom {
+  transform: translateY(36px);
+}
+
+.reveal.from-left {
+  transform: translateX(-36px);
+}
+
+.reveal.from-right {
+  transform: translateX(36px);
+}
+
+.reveal.scale-in {
+  transform: scale(0.94);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Mask reveal for text */
+.mask-wrapper {
+  overflow: hidden;
+}
+
+.mask-inner {
+  transform: translateY(100%);
+  transition: transform 0.65s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  display: block;
+}
+
+.mask-inner.visible {
+  transform: translateY(0);
+}
+
+/* Char stagger — each char is a span */
+.char {
+  display: inline-block;
+  overflow: hidden;
+}
+
+.char-inner {
+  display: inline-block;
+  transform: translateY(100%);
+  transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.char-inner.visible {
+  transform: translateY(0);
+}
+
+/* ============================================================
+   MARQUEE TICKER (Skills)
+   ============================================================ */
+.marquee-outer {
+  overflow: hidden;
+  width: 100%;
+  position: relative;
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 2.5rem;
+  animation: marquee 28s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ============================================================
+   VERTICAL TIMELINE (Experience)
+   ============================================================ */
+.timeline {
+  position: relative;
+  padding-left: 2rem;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--amber), transparent);
+  opacity: 0.4;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -2.35rem;
+  top: 6px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--amber);
+  box-shadow: 0 0 12px var(--amber-glow);
+  border: 2px solid var(--bg-0);
+}
+
+/* ============================================================
+   CUSTOM SCROLLBAR
+   ============================================================ */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-0); }
+::-webkit-scrollbar-thumb {
+  background: var(--bg-2);
+  border-radius: var(--r-full);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--amber); }
+
+/* ============================================================
+   FORM INPUTS
+   ============================================================ */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.field label {
+  font-family: 'Chivo Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-1);
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  background: var(--bg-1);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  color: var(--text-0);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color var(--t-fast), box-shadow var(--t-fast);
+}
+
+.field input:focus,
+.field textarea:focus {
+  border-color: var(--amber);
+  box-shadow: 0 0 0 3px var(--amber-dim);
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 140px;
+  line-height: 1.6;
+}
+
+/* ============================================================
+   PREFERS-REDUCED-MOTION — kill all animation
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  .reveal,
+  .mask-inner,
+  .char-inner {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .marquee-track {
+    animation: none !important;
+  }
+}
+
+/* ============================================================
+   MISCELLANEOUS UTILITIES
+   ============================================================ */
+img { display: block; max-width: 100%; }
+
+a { color: inherit; text-decoration: none; }
+
+::selection {
+  background: var(--amber);
+  color: var(--bg-0);
+}
