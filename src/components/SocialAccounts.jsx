@@ -1,34 +1,58 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { FaGithub, FaLinkedin, FaEnvelope, FaXTwitter } from 'react-icons/fa6';
 import { ScrollReveal } from './ScrollReveal';
 
 const platformConfig = {
   github: {
     Icon: FaGithub,
-    accentColor: '#e2e8f0',
+    darkAccent:  '#e2e8f0',   // near-white — sharp on dark cards
+    lightAccent: '#24292f',   // GitHub's own dark grey — readable on light cards
     cta: 'View repos',
   },
   linkedin: {
     Icon: FaLinkedin,
-    accentColor: '#0a66c2',
+    darkAccent:  '#0a66c2',
+    lightAccent: '#0a66c2',   // LinkedIn blue works in both modes
     cta: 'Connect',
   },
   x: {
     Icon: FaXTwitter,
-    accentColor: '#e7e9ea',
+    darkAccent:  '#e7e9ea',   // near-white — sharp on dark cards
+    lightAccent: '#14171a',   // X's near-black — readable on light cards
     cta: 'Follow me',
   },
   email: {
     Icon: FaEnvelope,
-    accentColor: '#e8a045',
+    darkAccent:  '#e8a045',
+    lightAccent: '#b86e10',   // deeper amber for light background readability
     cta: 'Send email',
   },
 };
 
-const AccountCard = ({ account }) => {
+/** Watches the <html data-theme="…"> attribute and returns the current theme string. */
+function useTheme() {
+  const [theme, setTheme] = useState(
+    () => document.documentElement.getAttribute('data-theme') || 'dark'
+  );
+
+  useEffect(() => {
+    const el = document.documentElement;
+    const observer = new MutationObserver(() => {
+      setTheme(el.getAttribute('data-theme') || 'dark');
+    });
+    observer.observe(el, { attributes: true, attributeFilter: ['data-theme'] });
+    return () => observer.disconnect();
+  }, []);
+
+  return theme;
+}
+
+const AccountCard = ({ account, theme }) => {
   const config = platformConfig[account.id] || {};
-  const Icon = config.Icon || FaEnvelope;
-  const accent = config.accentColor || 'var(--amber)';
+  const Icon   = config.Icon || FaEnvelope;
+  const accent = theme === 'light'
+    ? (config.lightAccent || config.darkAccent || 'var(--amber)')
+    : (config.darkAccent  || 'var(--amber)');
 
   return (
     <div className="account-card card-ruled" style={{ '--card-accent': accent }}>
@@ -53,8 +77,8 @@ const AccountCard = ({ account }) => {
         >
           {config.cta}
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <line x1="7" y1="17" x2="17" y2="7"/>
-            <polyline points="7 7 17 7 17 17"/>
+            <line x1="7" y1="17" x2="17" y2="7" />
+            <polyline points="7 7 17 7 17 17" />
           </svg>
         </a>
       </div>
@@ -63,6 +87,8 @@ const AccountCard = ({ account }) => {
 };
 
 export const SocialAccounts = ({ accounts }) => {
+  const theme = useTheme();
+
   return (
     <section id="accounts" className="section-padding" style={{ position: 'relative' }}>
       <div className="container">
@@ -80,7 +106,7 @@ export const SocialAccounts = ({ accounts }) => {
         <div className="accounts-grid">
           {accounts.map((account, i) => (
             <ScrollReveal key={account.id} animation="from-bottom" delay={`${i * 0.1}s`}>
-              <AccountCard account={account} />
+              <AccountCard account={account} theme={theme} />
             </ScrollReveal>
           ))}
         </div>
